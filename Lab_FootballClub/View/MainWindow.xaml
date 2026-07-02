@@ -1,0 +1,100 @@
+﻿<Window x:Class="Lab_FootballClub.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Футбольный клуб" Height="600" Width="1000">
+	<Window.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis"/>
+	</Window.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<Menu Grid.Row="0" FontSize="14">
+			<MenuItem Header="Файл">
+				<MenuItem Header="Открыть" Command="{Binding OpenCommand}"/>
+				<MenuItem Header="Сохранить" Command="{Binding SaveCommand}"/>
+				<MenuItem Header="Сохранить как" Command="{Binding SaveAsCommand}"/>
+				<Separator/>
+				<MenuItem Header="Выход" Command="{Binding ExitCommand}"/>
+			</MenuItem>
+		</Menu>
+
+		<Grid Grid.Row="1">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="0.5*"/>
+				<ColumnDefinition Width="0.5*"/>
+			</Grid.ColumnDefinitions>
+
+			<GroupBox Header="Все футболисты" Grid.Column="0" Margin="5">
+				<ListBox ItemsSource="{Binding Footballers}"
+                         SelectedItem="{Binding SelectedFootballer}" Margin="5">
+					<ListBox.ItemTemplate>
+						<DataTemplate>
+							<StackPanel Margin="3">
+								<TextBlock FontSize="16" Text="{Binding LastName}" FontWeight="Bold"/>
+								<TextBlock FontSize="14" Text="{Binding Position}" Foreground="Gray"/>
+								<TextBlock FontSize="12" Text="{Binding TotalGoals, StringFormat=Всего голов: {0}}"/>
+							</StackPanel>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</GroupBox>
+
+			<GroupBox Header="Детали" Grid.Column="1" Margin="5">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="*"/>
+						<RowDefinition Height="Auto"/>
+					</Grid.RowDefinitions>
+
+					<StackPanel Grid.Row="0" DataContext="{Binding SelectedFootballer}" Margin="10">
+						<TextBlock Text="{Binding LastName, StringFormat=Фамилия: {0}}" FontSize="16"/>
+						<TextBlock Text="{Binding Position, StringFormat=Амплуа: {0}}" FontSize="14"/>
+						<TextBlock Text="{Binding Age, StringFormat=Возраст: {0}}" FontSize="14"/>
+						<TextBlock Text="{Binding GamesPlayed, StringFormat=Игр: {0}}" FontSize="14"/>
+						<TextBlock Text="{Binding TotalGoals, StringFormat=Всего голов: {0}}" FontSize="14" FontWeight="Bold"/>
+						<TextBlock Text="{Binding Last5GamesGoals, StringFormat=Голов за 5 игр: {0}}" FontSize="14" Foreground="Green"/>
+					</StackPanel>
+
+					<GroupBox Header="Матчи" Grid.Row="1" Margin="5">
+						<ListBox ItemsSource="{Binding SelectedFootballer.Matches}" Margin="5">
+							<ListBox.ItemTemplate>
+								<DataTemplate>
+									<TextBlock>
+										<TextBlock.Text>
+											<MultiBinding StringFormat="{}{0:yyyy-MM-dd} - {1} голов">
+												<Binding Path="Date"/>
+												<Binding Path="Goals"/>
+											</MultiBinding>
+										</TextBlock.Text>
+									</TextBlock>
+								</DataTemplate>
+							</ListBox.ItemTemplate>
+						</ListBox>
+					</GroupBox>
+
+					<Border Grid.Row="2" Background="Gold" CornerRadius="5" Margin="10" Padding="10"
+                            Visibility="{Binding HasBestForward, Converter={StaticResource BoolToVis}}">
+						<StackPanel>
+							<TextBlock Text="ЛУЧШИЙ ФОРВАРД" FontWeight="Bold" HorizontalAlignment="Center"/>
+							<TextBlock Text="{Binding BestForward.LastName, StringFormat=Фамилия: {0}}"/>
+							<TextBlock Text="{Binding BestForward.Last5GamesGoals, StringFormat=Голов за 5 игр: {0}}" Foreground="DarkGreen" FontWeight="Bold"/>
+						</StackPanel>
+					</Border>
+				</Grid>
+			</GroupBox>
+		</Grid>
+
+		<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+			<Button Content="Добавить" Command="{Binding AddCommand}" Margin="5" Width="80"/>
+			<Button Content="Изменить" Command="{Binding EditCommand}"
+                    CommandParameter="{Binding SelectedFootballer}" Margin="5" Width="80"/>
+			<Button Content="Удалить" Command="{Binding DeleteCommand}"
+                    CommandParameter="{Binding SelectedFootballer}" Margin="5" Width="80"/>
+		</StackPanel>
+	</Grid>
+</Window>

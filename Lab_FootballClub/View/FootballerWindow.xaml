@@ -1,0 +1,61 @@
+﻿<Window x:Class="Lab_FootballClub.View.FootballerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Футболист" Height="600" Width="700">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<GroupBox Header="Данные футболиста" Grid.Row="0" Margin="10" Padding="5">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition/>
+				</Grid.ColumnDefinitions>
+				<Grid.RowDefinitions>
+					<RowDefinition/>
+					<RowDefinition/>
+					<RowDefinition/>
+					<RowDefinition/>
+				</Grid.RowDefinitions>
+
+				<Label Grid.Row="0" Grid.Column="0">Фамилия:</Label>
+				<TextBox Grid.Row="0" Grid.Column="1" Text="{Binding LastName}" Margin="5"/>
+
+				<Label Grid.Row="1" Grid.Column="0">Амплуа:</Label>
+				<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Position}" Margin="5"/>
+
+				<Label Grid.Row="2" Grid.Column="0">Возраст:</Label>
+				<TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Age}" Margin="5"/>
+
+				<Label Grid.Row="3" Grid.Column="0">Игр сыграно:</Label>
+				<TextBox Grid.Row="3" Grid.Column="1" Text="{Binding GamesPlayed}" Margin="5"/>
+			</Grid>
+		</GroupBox>
+
+		<GroupBox Header="Матчи (дата, голы)" Grid.Row="1" Margin="10" Padding="5">
+			<StackPanel Orientation="Horizontal">
+				<DatePicker x:Name="MatchDate" Margin="5"/>
+				<TextBox x:Name="MatchGoals" Width="50" Margin="5" Text="0"/>
+				<Button Content="Добавить матч" Click="AddMatch_Click" Margin="5"/>
+			</StackPanel>
+		</GroupBox>
+
+		<DataGrid Grid.Row="2" ItemsSource="{Binding Matches}"
+                  AutoGenerateColumns="False" Margin="10" IsReadOnly="True">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="*"/>
+				<DataGridTextColumn Header="Голы" Binding="{Binding Goals}" Width="*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+
+		<StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+			<Button Content="Сохранить" Click="Save_Click" Width="80" Margin="5"/>
+			<Button Content="Отмена" Click="Cancel_Click" Width="80" Margin="5"/>
+		</StackPanel>
+	</Grid>
+</Window>
